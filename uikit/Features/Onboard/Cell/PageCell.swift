@@ -1,82 +1,81 @@
-//
-//  PageCell.swift
-//  uikit
-//
-//  Created by MACM72 on 13/11/25.
-//
-
-import Foundation
 import UIKit
 
 class PageCell: UICollectionViewCell {
     
-    var page: Page?{
+    var page: Page? {
         didSet {
-            guard let unwrappedPage = page else { return }
-//            print(page?.imageName)
-            bearImageView.image = UIImage(named: unwrappedPage.imageName)
-            let attributedText = NSMutableAttributedString(string: unwrappedPage.headerText,attributes: [NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: 18)])
-            attributedText.append(NSMutableAttributedString(string: "\n\n\n\(unwrappedPage.bodyText)",attributes: [
-                NSAttributedString.Key.font: UIFont.systemFont(ofSize: 13),
-                NSAttributedString.Key.foregroundColor: UIColor.gray,
-            ]))
-            descriptionTextView.attributedText = attributedText
-            descriptionTextView.textAlignment = .center
+            guard let p = page else { return }
+            
+            bearImageView.image = UIImage(named: p.imageName)
+            
+            let text = NSMutableAttributedString(
+                string: p.headerText + "\n\n\n",
+                attributes: [.font: UIFont.boldSystemFont(ofSize: 18)]
+            )
+            text.append(NSAttributedString(
+                string: p.bodyText,
+                attributes: [
+                    .font: UIFont.systemFont(ofSize: 13),
+                    .foregroundColor: UIColor.gray
+                ]
+            ))
+            
+            descriptionLabel.attributedText = text
         }
     }
     
-    private let bearImageView : UIImageView = {
-        let logo = UIImage(named: "landing-one") // Create image
-        let imageView = UIImageView(image: logo)
-        imageView.contentMode = .scaleAspectFit
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.contentMode = .scaleAspectFit
-        return imageView
+    private let bearImageView: UIImageView = {
+        let iv = UIImageView()
+        iv.contentMode = .scaleAspectFit
+        iv.translatesAutoresizingMaskIntoConstraints = false
+        return iv
     }()
     
-    private let descriptionTextView:UITextView = {
-        let textView = UITextView()
-        textView.layer.borderColor = UIColor.red.cgColor
-        textView.layer.borderWidth = 0
-        textView.layer.cornerRadius = 8
-        textView.clipsToBounds = true
-        textView.textAlignment = .center
-        textView.isEditable = false
-        textView.isScrollEnabled = false
-        textView.translatesAutoresizingMaskIntoConstraints = false
-        return textView
+    private let descriptionLabel: UILabel = {
+        let lbl = UILabel()
+        lbl.numberOfLines = 0
+        lbl.textAlignment = .center
+        lbl.translatesAutoresizingMaskIntoConstraints = false
+        return lbl
     }()
     
-    
-    override init(frame:CGRect){
+    override init(frame: CGRect) {
         super.init(frame: frame)
-//        backgroundColor = .purple
         setupLayout()
     }
     
-    required init?(coder aDecoder:NSCoder){
+    required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
     
     private func setupLayout() {
-        let topImageContainerView = UIView()
-        topImageContainerView.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(topImageContainerView)
-        addSubview(descriptionTextView)
         
-        topImageContainerView.topAnchor.constraint(equalTo: topAnchor).isActive = true
-        topImageContainerView.leadingAnchor.constraint(equalTo: leadingAnchor).isActive = true
-        topImageContainerView.trailingAnchor.constraint(equalTo: trailingAnchor).isActive = true
-        topImageContainerView.heightAnchor.constraint(equalTo:heightAnchor,multiplier: 0.5).isActive = true
+        let topImageContainer = UIView()
+        topImageContainer.translatesAutoresizingMaskIntoConstraints = false
         
-        topImageContainerView.addSubview(bearImageView)
-        bearImageView.centerXAnchor.constraint(equalTo: topImageContainerView.centerXAnchor).isActive = true
-        bearImageView.centerYAnchor.constraint(equalTo: topImageContainerView.centerYAnchor).isActive = true
-        bearImageView.heightAnchor.constraint(equalTo:  topImageContainerView.heightAnchor,multiplier: 0.5).isActive = true
+        // 🔥 Use contentView, not the cell
+        contentView.addSubview(topImageContainer)
+        contentView.addSubview(descriptionLabel)
         
-        descriptionTextView.topAnchor.constraint(equalTo: topImageContainerView.bottomAnchor).isActive = true
-        descriptionTextView.leftAnchor.constraint(equalTo: leftAnchor,constant: 24).isActive = true
-        descriptionTextView.rightAnchor.constraint(equalTo: rightAnchor,constant: -24).isActive = true
-        descriptionTextView.bottomAnchor.constraint(equalTo: bottomAnchor,constant: 0).isActive = true
+        NSLayoutConstraint.activate([
+            topImageContainer.topAnchor.constraint(equalTo: contentView.topAnchor),
+            topImageContainer.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            topImageContainer.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            topImageContainer.heightAnchor.constraint(equalTo: contentView.heightAnchor, multiplier: 0.5)
+        ])
+        
+        topImageContainer.addSubview(bearImageView)
+        NSLayoutConstraint.activate([
+            bearImageView.centerXAnchor.constraint(equalTo: topImageContainer.centerXAnchor),
+            bearImageView.centerYAnchor.constraint(equalTo: topImageContainer.centerYAnchor),
+            bearImageView.heightAnchor.constraint(equalTo: topImageContainer.heightAnchor, multiplier: 0.5)
+        ])
+        
+        NSLayoutConstraint.activate([
+            descriptionLabel.topAnchor.constraint(equalTo: topImageContainer.bottomAnchor),
+            descriptionLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 24),
+            descriptionLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -24),
+            descriptionLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
+        ])
     }
 }

@@ -6,3 +6,12 @@
 //
 
 import Foundation
+
+
+struct Auth {
+    
+    var name: String = ""
+    var email: String = ""
+    var password: String = ""
+    var confirm_password: String = ""
+}

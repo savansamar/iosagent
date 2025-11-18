@@ -10,13 +10,52 @@ import UIKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+//
+//    func scene(_ scene: UIScene,
+//               willConnectTo session: UISceneSession,
+//               options connectionOptions: UIScene.ConnectionOptions) {
+//        
+//        guard let windowScene = scene as? UIWindowScene else { return }
+//        
+//        let window = UIWindow(windowScene: windowScene)
+//        
+//        // ✅ Use your ViewController with the LanguageDropdownButton
+//        let mainController = ViewController()
+//        
+//        // Wrap in UINavigationController if needed
+//        let navController = UINavigationController(rootViewController: mainController)
+//        navController.navigationBar.isHidden = false // Show nav bar if needed
+//        
+//        window.rootViewController = navController
+//        self.window = window
+//        window.makeKeyAndVisible()
+//    }
+//    
+    
+    
 
-
-    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+    func scene(_ scene: UIScene,
+               willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions) {
+        
+        guard let windowScene = scene as? UIWindowScene else { return }
+        
+        let window = UIWindow(windowScene: windowScene)
+        
+        // Create your landing controller
+        let layout = UICollectionViewFlowLayout()
+        layout.scrollDirection = .horizontal
+        let swipingController = SwipingController(collectionViewLayout: layout)
+        
+        // ⭐ Wrap inside UINavigationController
+        let navController = UINavigationController(rootViewController: swipingController)
+        navController.navigationBar.isHidden = true  // Hide nav bar for full-screen onboarding
+        
+        // Set navigation controller as root
+        window.rootViewController = navController
+        
+        self.window = window
+        window.makeKeyAndVisible()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
