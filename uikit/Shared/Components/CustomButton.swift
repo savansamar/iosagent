@@ -27,9 +27,6 @@ class CustomButton: UIButton {
         setConstraints()
         
         addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
-        // This initializer is called when we create the view programmatically.
-        // Example: let btn = CustomButton(frame: ...)
-        // We call setup() here to ensure the button UI is configured whenever it’s created in code.
     }
 
     required init?(coder: NSCoder) {
@@ -61,6 +58,13 @@ class CustomButton: UIButton {
     }
     
     @objc private func buttonTapped() {
+        UIView.animate(withDuration: 0.1, animations: {
+            self.transform = CGAffineTransform(scaleX: 0.8, y: 0.8)
+        }) { _ in
+            UIView.animate(withDuration: 0.1) {
+                self.transform = CGAffineTransform.identity
+            }
+        }
           onTap?()  // triggers the closure
     }
 }

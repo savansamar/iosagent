@@ -1,14 +1,10 @@
 import UIKit
 
 
-enum SelectionType {
-        case mosque
-        case university
-        case none
-}
-
-
 class AuthController: UIViewController {
+    
+    // MARK: - ViewModel
+    private let viewModel = AuthViewModel()
 
     private let scrollView = UIScrollView()
     private let contentStack = UIStackView()
@@ -74,23 +70,11 @@ class AuthController: UIViewController {
         addFields()
         setupConstraints()
         
+        bindTextFields()
+        
         mosqueView.isSelectedDefault = selectedType == .mosque
         mosqueView.label.text = "Mosques"
-        mosqueView.onSelectionChanged = { isSelected in
-            self.updateSelection(.mosque)
-        }
-        
-        universityView.isSelectedDefault = selectedType == .university
-        universityView.label.text = "Colleage/University"
-        
-        universityView.onSelectionChanged = { isSelected in
-            self.updateSelection(.university)
-        }
-        
-        registerBtn.onTap = {
-            print("registerBtn")
-        }
-        
+       
         
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTapOutside))
            tapGesture.cancelsTouchesInView = false
@@ -141,16 +125,16 @@ class AuthController: UIViewController {
 
     // MARK: - Add fields
     private func addFields() {
-        label.textField.placeholder = "Enter name of mosuque"
-        address.textField.placeholder = "Address of place"
-        firstName.textField.placeholder = "Enter your first name"
-        lastName.textField.placeholder = "Enter your last name"
-        emailField.textField.placeholder = "Enter your email"
-        passwordField.textField.placeholder = "Enter password"
-        cpasswordField.textField.placeholder = "Enter confirm password"
-        mobilePasswordField.textField.placeholder = "Enter mobile password"
-        address.textField.isUserInteractionEnabled = false
+        label.textField.placeholder = !viewModel.input.mosqueName.isEmpty ? viewModel.input.mosqueName : "Enter name of mosuque"
+        address.textField.placeholder = !viewModel.input.address.isEmpty ? viewModel.input.address : "Address of place"
+        firstName.textField.placeholder =  !viewModel.input.firstName.isEmpty ? viewModel.input.firstName : "Enter your first name"
+        lastName.textField.placeholder = !viewModel.input.lastName.isEmpty ? viewModel.input.lastName : "Enter your last name"
+        emailField.textField.placeholder = !viewModel.input.email.isEmpty ? viewModel.input.email : "Enter your email"
+        passwordField.textField.placeholder = !viewModel.input.password.isEmpty ? viewModel.input.password : "Enter password"
+        cpasswordField.textField.placeholder = !viewModel.input.confirmPassword.isEmpty ? viewModel.input.confirmPassword : "Enter confirm password"
+        mobilePasswordField.textField.placeholder = !viewModel.input.mobilePassword.isEmpty ? viewModel.input.mobilePassword : "Enter mobile password"
         
+        address.textField.isUserInteractionEnabled = false
         address.onRightIconTapped = {
             print("Search icon tapped")
             self.address.textField.text = "New York"
@@ -186,7 +170,6 @@ class AuthController: UIViewController {
         
         resgisterContainer.translatesAutoresizingMaskIntoConstraints = false
         resgisterContainer.widthAnchor.constraint(equalToConstant: 120).isActive = true
-       
         resgisterContainer.addSubview(registerBtn)
     }
 
@@ -235,6 +218,68 @@ class AuthController: UIViewController {
             cpasswordField.heightAnchor.constraint(equalToConstant: 42),
             mobilePasswordField.heightAnchor.constraint(equalToConstant: 42)
         ])
+    }
+    
+    private func bindTextFields() {
+        label.textField.addTarget(self, action: #selector(labelChanged), for: .editingChanged)
+        address.textField.addTarget(self, action: #selector(addressChanged), for: .editingChanged)
+        firstName.textField.addTarget(self, action: #selector(firstNameChanged), for: .editingChanged)
+        lastName.textField.addTarget(self, action: #selector(lastNameChanged), for: .editingChanged)
+        emailField.textField.addTarget(self, action: #selector(emailChanged), for: .editingChanged)
+        passwordField.textField.addTarget(self, action: #selector(passwordChanged), for: .editingChanged)
+        cpasswordField.textField.addTarget(self, action: #selector(cpasswordChanged), for: .editingChanged)
+        mobilePasswordField.textField.addTarget(self, action: #selector(mobilePasswordChanged), for: .editingChanged)
+        
+        mosqueView.onSelectionChanged = { isSelected in
+            self.updateSelection(.mosque)
+        }
+        
+        universityView.isSelectedDefault = selectedType == .university
+        universityView.label.text = "Colleage/University"
+        
+        universityView.onSelectionChanged = { isSelected in
+            self.updateSelection(.university)
+        }
+        
+        registerBtn.onTap = { [weak self] in
+            guard let self = self else { return }
+
+            let vc = ApartmentView()
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+    }
+
+    @objc private func labelChanged(_ textField: UITextField) {
+        viewModel.input.mosqueName = textField.text ?? ""
+    }
+
+    @objc private func addressChanged(_ textField: UITextField) {
+        viewModel.input.address = textField.text ?? ""
+    }
+
+    @objc private func firstNameChanged(_ textField: UITextField) {
+        viewModel.input.firstName = textField.text ?? ""
+    }
+
+    @objc private func lastNameChanged(_ textField: UITextField) {
+        viewModel.input.lastName = textField.text ?? ""
+    }
+
+    @objc private func emailChanged(_ textField: UITextField) {
+        viewModel.input.email = textField.text ?? ""
+    }
+
+    @objc private func passwordChanged(_ textField: UITextField) {
+        viewModel.input.password = textField.text ?? ""
+    }
+
+    @objc private func cpasswordChanged(_ textField: UITextField) {
+        viewModel.input.confirmPassword = textField.text ?? ""
+    }
+
+    @objc private func mobilePasswordChanged(_ textField: UITextField) {
+        viewModel.input.mobilePassword = textField.text ?? ""
     }
     
     private func updateSelection(_ type: SelectionType) {
