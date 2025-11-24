@@ -1,116 +1,20 @@
-//
-//  ApartmentView.swift
-//  uikit
-//
-//  Created by MACM72 on 19/11/25.
-//
 
 import UIKit
 import SwiftUI
-
-class Header: UIView {
-
-    // CALLBACK to Parent VC
-    var onBackTap: (() -> Void)?
-
-    private let stack = UIStackView()
-    private let rightStack = UIStackView()
-    private var backIcon: UIImageView!
-    private var shareIcon: UIImageView!
-    private var favIcon: UIImageView!
-    
-    
-    // MARK: Helper function to create icons
-    private func makeIcon(name: String , size: CGFloat = 24) -> UIImageView {
-        let iv = UIImageView()
-        iv.image = UIImage(systemName: name)
-        iv.tintColor = .black
-        iv.contentMode = .scaleAspectFit
-        iv.translatesAutoresizingMaskIntoConstraints = false
-        iv.widthAnchor.constraint(equalToConstant: size).isActive = true
-        iv.heightAnchor.constraint(equalToConstant: size).isActive = true
-        iv.isUserInteractionEnabled = true // IMPORTANT
-        return iv
-    }
-
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        setUp()
-        setConstraints()
-        setupBackTap()
-    }
-
-    required init?(coder: NSCoder) {
-        super.init(coder: coder)
-        setUp()
-        setConstraints()
-        setupBackTap()
-    }
-    
-    override func layoutSubviews() {
-           super.layoutSubviews()
-        addBorder(sides: [.bottom], color: .gray, borderWidth: 0.2)
-    }
-
-    // MARK: Setup UI
-    private func setUp(){
-        stack.axis = .horizontal
-        stack.distribution = .equalSpacing
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.isLayoutMarginsRelativeArrangement = true
-        stack.layoutMargins = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
-
-        rightStack.axis = .horizontal
-        rightStack.spacing = 12
-        rightStack.translatesAutoresizingMaskIntoConstraints = false
-
-        // CREATE ICONS USING makeIcon()
-        backIcon = makeIcon(name: "chevron.backward", size: 16)
-        shareIcon = makeIcon(name: "square.and.arrow.up")
-        favIcon = makeIcon(name: "heart")
-
-        rightStack.addArrangedSubview(shareIcon)
-        rightStack.addArrangedSubview(favIcon)
-
-        stack.addArrangedSubview(backIcon)
-        stack.addArrangedSubview(rightStack)
-
-        addSubview(stack)
-    }
-
-    private func setConstraints(){
-        NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: topAnchor),
-            stack.leadingAnchor.constraint(equalTo: leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: trailingAnchor),
-            stack.bottomAnchor.constraint(equalTo: bottomAnchor),
-        ])
-    }
-
-    // MARK: Tap Handler
-    private func setupBackTap() {
-        let tap = UITapGestureRecognizer(target: self, action: #selector(backPressed))
-        backIcon.addGestureRecognizer(tap)
-    }
-
-    @objc private func backPressed() {
-        UIView.animate(withDuration: 0.08, animations: {
-            self.backIcon.transform = CGAffineTransform(scaleX: 0.8, y: 0.8)
-        }) { _ in
-            UIView.animate(withDuration: 0.08) {
-                self.backIcon.transform = .identity
-            }
-        }
-        onBackTap?()
-    }
-}
-
 
 
 class ApartmentView: UIViewController {
 
     private let header = Header()
     private let scrollView = UIScrollView()
+    private let detailsView = DetailView()
+    private let sellerView = SellerProfileView()
+    private let mapView = MapViewComponent()
+    private let apartmentHorizontalView: ApartmentHorizontalView = {
+        let view = ApartmentHorizontalView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        return view
+    }()
     
     private let items = [
         ImageItem(name: "land-one"),
@@ -122,8 +26,6 @@ class ApartmentView: UIViewController {
         let stack = UIStackView()
         stack.axis = .vertical
         stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.layer.borderColor = UIColor.red.cgColor
-        stack.layer.borderWidth = 2
         return stack
     }()
     
@@ -151,15 +53,23 @@ class ApartmentView: UIViewController {
     private let priceLabel: UILabel = {
         let label = UILabel()
         label.text = "₹ 66,60,000"
-        label.font = UIFont(name: "Poppins-SemiBold", size: 20)
+        label.font = UIFont(name: "Poppins-SemiBold", size: 16)
         label.textColor = UIColor.propertyButtonBackground
         return label
     }()
+    
+    func makeLabel(text: String) -> UILabel {
+        let label = UILabel()
+        label.text = text
+        label.font = UIFont(name: "Poppins-Medium", size: 18)
+        label.textColor = UIColor.propertyButtonBackground
+        return label
+    }
 
     private let titleLabel: UILabel = {
         let label = UILabel()
         let text = "3 BHK LUXURIOUS LIVING"
-        //MARK: // ← letter spacing (adjust as needed)
+    
         let attributedString = NSMutableAttributedString(string: text)
             attributedString.addAttribute(
                 .kern,
@@ -168,14 +78,14 @@ class ApartmentView: UIViewController {
             )
 
         label.attributedText = attributedString
-        label.font = UIFont(name: "Poppins-Medium", size: 18)
-        label.textColor = UIColor.propertySubtitleText
+        label.font = UIFont(name: "Poppins-Medium", size: 16)
+        label.textColor = UIColor.propertyButtonBackground
         return label
     }()
 
     private let locationIcon: UIImageView = {
         let iv = UIImageView(image: UIImage(systemName: "mappin.and.ellipse"))
-        iv.tintColor = .darkGray
+        iv.tintColor = UIColor.propertyButtonBackground
         iv.contentMode = .scaleAspectFit
         iv.translatesAutoresizingMaskIntoConstraints = false
         iv.widthAnchor.constraint(equalToConstant: 16).isActive = true
@@ -187,7 +97,7 @@ class ApartmentView: UIViewController {
         let label = UILabel()
         label.text = "Palanpur, Surat"
         label.font = UIFont(name: "Poppins-Regular", size: 14)
-        label.textColor = .darkGray
+        label.textColor = .propertyButtonBackground
         return label
     }()
 
@@ -195,7 +105,7 @@ class ApartmentView: UIViewController {
         let label = UILabel()
         label.text = "23 March"
         label.font = UIFont(name: "Poppins-Regular", size: 14)
-        label.textColor = .darkGray
+        label.textColor = .propertyButtonBackground
         return label
     }()
     
@@ -237,6 +147,8 @@ class ApartmentView: UIViewController {
         view.backgroundColor = .white
         setUp()
         setConstraints()
+        handleHeader()
+        
     }
 
     override func viewDidLayoutSubviews() {
@@ -287,25 +199,36 @@ class ApartmentView: UIViewController {
 
     // MARK: Setup UI
     private func setUp() {
+        
+        apartmentHorizontalView.apartments = [
+            ApartmentModel(name: "LUXURIOUS 3 BHK F..", price: "₹ 46,66,100", imageName: "land-one"),
+            ApartmentModel(name: "Modern 2 BHK Apartment", price: "₹ 35,50,000", imageName: "land-one"),
+            ApartmentModel(name: "Spacious 4 BHK Villa", price: "₹ 75,00,000", imageName: "land-one")
+        ]
+        
         header.translatesAutoresizingMaskIntoConstraints = false
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         sliderVC.view.translatesAutoresizingMaskIntoConstraints = false
         slidexIndex.translatesAutoresizingMaskIntoConstraints = false
+        mapView.translatesAutoresizingMaskIntoConstraints = false
+        apartmentHorizontalView.heightAnchor.constraint(equalToConstant: 280).isActive = true
+
+        
+        detailsView.items = DetailItem.detailsData
+        let detailHeight = CGFloat(DetailItem.detailsData.count) * DetailItem.rowHeight
+        detailsView.heightAnchor.constraint(equalToConstant: detailHeight).isActive = true
+        detailsView.translatesAutoresizingMaskIntoConstraints = false
         
         view.addSubview(header)
         view.addSubview(scrollView)
         view.addSubview(bottomStack)
       
-        
         //sliderVC is a view controller, not a view.
         scrollView.addSubview(sliderVC.view)
         scrollView.addSubview(slidexIndex)
         scrollView.addSubview(contentStack)
         
-        contentStack.addArrangedSubview(priceLabel)
-        contentStack.setCustomSpacing(2, after: priceLabel)
-        contentStack.addArrangedSubview(titleLabel)
-        contentStack.setCustomSpacing(20, after: titleLabel)
+        
 
         // LOCATION ROW
         let locationStack = UIStackView(arrangedSubviews: [locationIcon, locationLabel])
@@ -316,8 +239,54 @@ class ApartmentView: UIViewController {
         let bottomRow = UIStackView(arrangedSubviews: [locationStack, dateLabel])
         bottomRow.axis = .horizontal
         bottomRow.distribution = .equalSpacing
-
+        
+        let detailsLabel = makeLabel(text: "Details")
+        let descrptionLabel = makeLabel(text: "Description")
+        let sellerProfileLable = makeLabel(text: "Seller Profile")
+        let AdLabel = makeLabel(text: "Ad posted at")
+        let relatedADS = makeLabel(text: "Related Ads")
+        
+        sellerProfileLable.font = UIFont(name: "Poppins-SemiBold", size: 18)
+        
+        let descrptionValue = makeLabel(text: """
+        Come and live your dream 
+        Welcome to a home which offers comfort,
+        convenience and modern life style.
+        """)
+        descrptionValue.numberOfLines = 0
+        descrptionValue.font = UIFont(name: "Poppins-Regular", size: 16)
+        descrptionValue.textColor = UIColor.black
+        
+        
+        
+        contentStack.addArrangedSubview(priceLabel)
+        contentStack.setCustomSpacing(2, after: priceLabel)
+        contentStack.addArrangedSubview(titleLabel)
+        contentStack.setCustomSpacing(20, after: titleLabel)
         contentStack.addArrangedSubview(bottomRow)
+        contentStack.addArrangedSubview(detailsLabel)
+        contentStack.setCustomSpacing(30, after: bottomRow)
+        contentStack.addArrangedSubview(detailsView)
+        contentStack.addArrangedSubview(descrptionLabel)
+        contentStack.setCustomSpacing(30, after: detailsView)
+        contentStack.addArrangedSubview(descrptionValue)
+        contentStack.setCustomSpacing(8, after: descrptionLabel)
+        
+        contentStack.addArrangedSubview(sellerProfileLable)
+        contentStack.setCustomSpacing(30, after:descrptionValue)
+        
+        contentStack.addArrangedSubview(sellerView)
+        contentStack.setCustomSpacing(8, after:sellerProfileLable)
+        
+        contentStack.addArrangedSubview(AdLabel)
+        contentStack.setCustomSpacing(16, after:sellerView)
+        
+        contentStack.addArrangedSubview(mapView)
+        contentStack.setCustomSpacing(16, after:AdLabel)
+        
+        contentStack.addArrangedSubview(relatedADS)
+        contentStack.setCustomSpacing(16, after:mapView)
+        contentStack.addArrangedSubview(apartmentHorizontalView)
         
         bottomStack.addArrangedSubview(chatButton)
         bottomStack.addArrangedSubview(offerButton)
@@ -347,7 +316,8 @@ class ApartmentView: UIViewController {
             contentStack.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor, constant: 16),
             contentStack.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -16),
             contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -32),
-            contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
+            contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor,
+                                                 constant: -160),
             
             // Slider
             sliderVC.view.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 16),

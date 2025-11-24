@@ -100,12 +100,8 @@ class AuthController: UIViewController {
         mosqueView.translatesAutoresizingMaskIntoConstraints = false
         universityView.translatesAutoresizingMaskIntoConstraints = false
 
-//        radio.setContentHuggingPriority(.required, for: .horizontal)
-//        radio.setContentCompressionResistancePriority(.required, for: .horizontal)
-
         contentStack.axis = .vertical
         contentStack.spacing = 16
-//        contentStack.alignment = .center
         
         descriptionStack.axis = .horizontal
         descriptionStack.distribution = .fillProportionally

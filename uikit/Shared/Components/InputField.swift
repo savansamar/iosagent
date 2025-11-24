@@ -134,21 +134,3 @@ class InputField: UIView {
     }
 }
 
-// MARK: - Usage Examples
-/*
-// Example 1: Password field (isSecureField takes priority)
-let passwordField = InputField(isSecureField: true)
-
-// Example 2: Regular field with custom right icon
-let searchField = InputField(rightIcon: UIImage(systemName: "magnifyingglass"))
-searchField.onRightIconTapped = {
-    print("Search icon tapped")
-}
-
-// Example 3: Regular field without any icon
-let plainField = InputField()
-
-// Example 4: Even if you pass both, isSecureField takes priority
-let secureWithIcon = InputField(isSecureField: true, rightIcon: UIImage(systemName: "star"))
-// Will show eye icon, not star icon
-*/
