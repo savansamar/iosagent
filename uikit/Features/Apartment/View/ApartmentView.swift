@@ -156,6 +156,8 @@ final class ApartmentView: UIViewController {
     
     private func setupView() {
         view.backgroundColor = .white
+        chatButton.addTarget(self, action: #selector(onTapChat), for: .touchUpInside)
+        offerButton.addTarget(self, action: #selector(onTapOffer), for: .touchUpInside)
         
         // Configure details view
         detailsView.items = DetailItem.detailsData
@@ -326,9 +328,10 @@ final class ApartmentView: UIViewController {
         backgroundColor: UIColor,
         font: UIFont = UIFont(name: "Poppins-Medium", size: 18)!
     ) -> UIButton {
+
         let button = UIButton(type: .system)
         var config = UIButton.Configuration.plain()
-        
+
         let attributedTitle = NSAttributedString(
             string: title,
             attributes: [
@@ -336,22 +339,78 @@ final class ApartmentView: UIViewController {
                 .foregroundColor: titleColor
             ]
         )
-        
+
         config.attributedTitle = AttributedString(attributedTitle)
         config.baseForegroundColor = titleColor
         config.background.backgroundColor = backgroundColor
         config.cornerStyle = .medium
         config.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16)
-        
+
         if let iconName {
             config.image = UIImage(systemName: iconName)
             config.imagePadding = 8
         }
-        
+
         button.configuration = config
+
+        // Fix highlight hiding issue (2025 correct API)
+        button.configurationUpdateHandler = { btn in
+            guard var updated = btn.configuration else { return }
+
+            // Keep icon color same in all state
+            updated.imageColorTransformer = .init { _ in
+                return titleColor
+            }
+
+            // Keep text same in all states
+            updated.titleTextAttributesTransformer = .init { attributes in
+                var new = attributes
+                new.foregroundColor = titleColor
+                return new
+            }
+
+            btn.configuration = updated
+        }
+
         return button
     }
 }
+
+
+//MARK: Methods
+extension ApartmentView {
+    
+    func showDeleteAlert() {
+            let alert = UIAlertController(
+                title: "Delete File?",
+                message: "This action cannot be undone.",
+                preferredStyle: .alert
+            )
+
+            alert.addAction(UIAlertAction(title: "Delete", style: .destructive, handler: { _ in
+                print("File Deleted")
+            }))
+
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+
+            present(alert, animated: true)
+        }
+    
+    @objc private func onTapChat(_ sender: UIButton) {
+        sender.animatePress { [weak self] in
+            guard let self = self else { return }
+            self.showDeleteAlert()
+        }
+    }
+
+    @objc private func onTapOffer(_ sender: UIButton) {
+        sender.animatePress {
+            print("Offer Action Triggered AFTER animation")
+        }
+    }
+}
+
+
 
 // MARK: - SwiftUI Preview
 
