@@ -71,7 +71,7 @@ class MapViewComponent: UIView {
             mapView.leadingAnchor.constraint(equalTo: leadingAnchor),
             mapView.trailingAnchor.constraint(equalTo: trailingAnchor),
             mapView.topAnchor.constraint(equalTo: topAnchor),
-            mapView.heightAnchor.constraint(equalToConstant: AppConstants.screenHeight() * 0.35),
+            mapView.heightAnchor.constraint(equalToConstant: AppConstants.screenHeight() * 0.29),
 
             // Stack constraints
             stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),

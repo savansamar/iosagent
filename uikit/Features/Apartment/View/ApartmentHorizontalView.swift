@@ -65,7 +65,7 @@ class ApartmentHorizontalView: UIView {
         
         // Cell size
         let cellWidth: CGFloat = 200
-        let cellHeight: CGFloat = 260
+        let cellHeight: CGFloat = 220
         layout.itemSize = CGSize(width: cellWidth, height: cellHeight)
         
         return layout

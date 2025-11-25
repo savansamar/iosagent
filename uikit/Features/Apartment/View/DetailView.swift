@@ -6,23 +6,27 @@
 //
 
 import UIKit
+import Foundation
 import SwiftUI
 
 
 class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     
     
-    var items: [DetailItem] = [] {          // ← your model array
+    var items: [DetailItem] = [] {
         didSet {
             collectionView.reloadData()
+            DispatchQueue.main.async { self.updateHeight() }
         }
     }
+    
+    private var heightConstraint: NSLayoutConstraint?
 
     private lazy var collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .vertical
         layout.minimumLineSpacing = 10
-        layout.itemSize = CGSize(width: UIScreen.main.bounds.width - 40, height: DetailItem.rowHeight)
+//        layout.itemSize = CGSize(width: AppConstants.screenWidth() - 40, height: DetailItem.rowHeight)
 
         let cv = UICollectionView(frame: .zero, collectionViewLayout: layout)
         cv.backgroundColor = .clear
@@ -44,6 +48,10 @@ class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFl
     }
 
     private func setupUI() {
+        
+        heightConstraint = heightAnchor.constraint(equalToConstant: 0)
+        heightConstraint?.isActive = true
+        
         addSubview(collectionView)
 
         NSLayoutConstraint.activate([
@@ -51,8 +59,14 @@ class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFl
             collectionView.leadingAnchor.constraint(equalTo: leadingAnchor),
             collectionView.trailingAnchor.constraint(equalTo: trailingAnchor),
             collectionView.bottomAnchor.constraint(equalTo: bottomAnchor),
-//            collectionView.heightAnchor.constraint(equalToConstant: CGFloat(detailsData.count) * 50)
         ])
+    }
+    
+    private func updateHeight() {
+        collectionView.layoutIfNeeded()
+        collectionView.collectionViewLayout.invalidateLayout()
+        let contentHeight = collectionView.collectionViewLayout.collectionViewContentSize.height
+        heightConstraint?.constant = contentHeight
     }
 
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -65,6 +79,25 @@ class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFl
         cell.leftLabel.text = item.title
         cell.rightLabel.text = item.value
         return cell
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        
+        return CGSize(
+               width: collectionView.bounds.width,
+               height: DetailItem.rowHeight
+           )
+    }
+    
+    override func layoutSubviews() {
+        //call before the rotation finishes
+        super.layoutSubviews()
+
+        // now call after auto layout finsihes
+        DispatchQueue.main.async {
+            self.collectionView.collectionViewLayout.invalidateLayout()
+            self.updateHeight()
+        }
     }
 }
 

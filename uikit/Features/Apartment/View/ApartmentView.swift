@@ -215,9 +215,9 @@ class ApartmentView: UIViewController {
 
         
         detailsView.items = DetailItem.detailsData
-        let detailHeight = CGFloat(DetailItem.detailsData.count) * DetailItem.rowHeight
-        detailsView.heightAnchor.constraint(equalToConstant: detailHeight).isActive = true
-        detailsView.translatesAutoresizingMaskIntoConstraints = false
+//        let detailHeight = CGFloat(DetailItem.detailsData.count) * DetailItem.rowHeight
+//        detailsView.heightAnchor.constraint(equalToConstant: detailHeight).isActive = true
+//        detailsView.translatesAutoresizingMaskIntoConstraints = false
         
         view.addSubview(header)
         view.addSubview(scrollView)
@@ -308,8 +308,8 @@ class ApartmentView: UIViewController {
             
             // Scroll view
             scrollView.topAnchor.constraint(equalTo: header.bottomAnchor, constant: 10),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             
             contentStack.topAnchor.constraint(equalTo: slidexIndex.bottomAnchor, constant: 20),
