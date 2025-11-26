@@ -1,8 +1,7 @@
 import UIKit
 
-
 class AuthController: UIViewController {
-    
+
     // MARK: - ViewModel
     private let viewModel = AuthViewModel()
 
@@ -34,7 +33,7 @@ class AuthController: UIViewController {
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
-    
+
     private let loginDesc: UILabel = {
         let label = UILabel()
         label.text = "Already hava an account? "
@@ -43,7 +42,7 @@ class AuthController: UIViewController {
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
-    
+
     private let loginButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle("Login", for: .normal)
@@ -69,13 +68,12 @@ class AuthController: UIViewController {
         setupUI()
         addFields()
         setupConstraints()
-        
+
         bindTextFields()
-        
+
         mosqueView.isSelectedDefault = selectedType == .mosque
         mosqueView.label.text = "Mosques"
-       
-        
+
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTapOutside))
            tapGesture.cancelsTouchesInView = false
            view.addGestureRecognizer(tapGesture)
@@ -84,7 +82,7 @@ class AuthController: UIViewController {
     @objc private func handleTapOutside() {
         view.endEditing(true)  // hides keyboard
     }
-    
+
     // MARK: - Setup UI
     private func setupUI() {
         view.addSubview(signupLabel)
@@ -92,7 +90,7 @@ class AuthController: UIViewController {
         view.addSubview(languageDropdown)
         view.addSubview(scrollView)
         scrollView.addSubview(contentStack)
-        
+
         descriptionStack.translatesAutoresizingMaskIntoConstraints = false
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         contentStack.translatesAutoresizingMaskIntoConstraints = false
@@ -102,17 +100,17 @@ class AuthController: UIViewController {
 
         contentStack.axis = .vertical
         contentStack.spacing = 16
-        
+
         descriptionStack.axis = .horizontal
         descriptionStack.distribution = .fillProportionally
         descriptionStack.spacing = 0
         descriptionStack.alignment = .center
-        
+
         genralRowStack.axis = .horizontal
         genralRowStack.distribution  = .fillEqually
         genralRowStack.spacing = 4
         genralRowStack.alignment = .center
-             
+
         genralRowStack.addArrangedSubview(mosqueView)
         genralRowStack.addArrangedSubview(universityView)
         descriptionStack.addArrangedSubview(loginDesc)
@@ -129,26 +127,25 @@ class AuthController: UIViewController {
         passwordField.textField.placeholder = !viewModel.input.password.isEmpty ? viewModel.input.password : "Enter password"
         cpasswordField.textField.placeholder = !viewModel.input.confirmPassword.isEmpty ? viewModel.input.confirmPassword : "Enter confirm password"
         mobilePasswordField.textField.placeholder = !viewModel.input.mobilePassword.isEmpty ? viewModel.input.mobilePassword : "Enter mobile password"
-        
+
         address.textField.isUserInteractionEnabled = false
         address.onRightIconTapped = {
             print("Search icon tapped")
             self.address.textField.text = "New York"
         }
-        
-        
+
         let topSpacer = UIView()
         topSpacer.translatesAutoresizingMaskIntoConstraints = false
         topSpacer.heightAnchor.constraint(equalToConstant: 8).isActive = true
-        
+
         let bottomSpacer = UIView()
         bottomSpacer.translatesAutoresizingMaskIntoConstraints = false
         bottomSpacer.heightAnchor.constraint(equalToConstant: 3).isActive = true
-        
+
         let spacer = UIView()
         spacer.translatesAutoresizingMaskIntoConstraints = false
         spacer.heightAnchor.constraint(equalToConstant: 30).isActive = true
-         
+
         // Add InputFields directly into stack
         contentStack.addArrangedSubview(topSpacer)
         contentStack.addArrangedSubview(genralRowStack)
@@ -163,7 +160,7 @@ class AuthController: UIViewController {
         contentStack.addArrangedSubview(mobilePasswordField)
         contentStack.addArrangedSubview(spacer)
         contentStack.addArrangedSubview(resgisterContainer)
-        
+
         resgisterContainer.translatesAutoresizingMaskIntoConstraints = false
         resgisterContainer.widthAnchor.constraint(equalToConstant: 120).isActive = true
         resgisterContainer.addSubview(registerBtn)
@@ -171,15 +168,15 @@ class AuthController: UIViewController {
 
     // MARK: - Constraints
     private func setupConstraints() {
-        
+
         NSLayoutConstraint.activate([
             signupLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
             signupLabel.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
-            
+
             descriptionStack.topAnchor.constraint(equalTo: signupLabel.bottomAnchor, constant: 0),
-            descriptionStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor,constant: 24),
+            descriptionStack.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
             descriptionStack.trailingAnchor.constraint(lessThanOrEqualTo: view.trailingAnchor, constant: -24),
-            
+
             languageDropdown.centerYAnchor.constraint(equalTo: signupLabel.centerYAnchor),
             languageDropdown.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24),
             languageDropdown.widthAnchor.constraint(equalToConstant: 70),
@@ -189,23 +186,22 @@ class AuthController: UIViewController {
             scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-                 
+
             contentStack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor),
             contentStack.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor, constant: 20),
             contentStack.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -20),
             contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor),
             contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -40),
-            
-            
+
             registerBtn.centerXAnchor.constraint(equalTo: resgisterContainer.centerXAnchor),
             registerBtn.topAnchor.constraint(equalTo: resgisterContainer.topAnchor),
             registerBtn.bottomAnchor.constraint(equalTo: resgisterContainer.bottomAnchor),
             registerBtn.widthAnchor.constraint(equalToConstant: 120),
             registerBtn.heightAnchor.constraint(equalToConstant: 40),
-            
+
             mosqueView.heightAnchor.constraint(equalToConstant: 40),
             universityView.heightAnchor.constraint(equalToConstant: 40),
-            
+
             label.heightAnchor.constraint(equalToConstant: 42),
             firstName.heightAnchor.constraint(equalToConstant: 42),
             lastName.heightAnchor.constraint(equalToConstant: 42),
@@ -215,7 +211,7 @@ class AuthController: UIViewController {
             mobilePasswordField.heightAnchor.constraint(equalToConstant: 42)
         ])
     }
-    
+
     private func bindTextFields() {
         label.textField.addTarget(self, action: #selector(labelChanged), for: .editingChanged)
         address.textField.addTarget(self, action: #selector(addressChanged), for: .editingChanged)
@@ -225,25 +221,25 @@ class AuthController: UIViewController {
         passwordField.textField.addTarget(self, action: #selector(passwordChanged), for: .editingChanged)
         cpasswordField.textField.addTarget(self, action: #selector(cpasswordChanged), for: .editingChanged)
         mobilePasswordField.textField.addTarget(self, action: #selector(mobilePasswordChanged), for: .editingChanged)
-        
-        mosqueView.onSelectionChanged = { isSelected in
+
+        mosqueView.onSelectionChanged = { _ in
             self.updateSelection(.mosque)
         }
-        
+
         universityView.isSelectedDefault = selectedType == .university
         universityView.label.text = "Colleage/University"
-        
-        universityView.onSelectionChanged = { isSelected in
+
+        universityView.onSelectionChanged = { _ in
             self.updateSelection(.university)
         }
-        
+
         registerBtn.onTap = { [weak self] in
             guard let self = self else { return }
 
             let vc = ApartmentView()
             self.navigationController?.pushViewController(vc, animated: true)
         }
-        
+
     }
 
     @objc private func labelChanged(_ textField: UITextField) {
@@ -277,16 +273,16 @@ class AuthController: UIViewController {
     @objc private func mobilePasswordChanged(_ textField: UITextField) {
         viewModel.input.mobilePassword = textField.text ?? ""
     }
-    
+
     private func updateSelection(_ type: SelectionType) {
           selectedType = type
         mosqueView.isSelectedDefault = (type == .mosque)
           universityView.isSelectedDefault = (type == .university)
           print("Selected type is now: \(selectedType)")
       }
-    
+
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         print("Finger touched the view ")
-        
+
     }
 }

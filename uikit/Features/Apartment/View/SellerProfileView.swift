@@ -74,7 +74,7 @@ class SellerProfileView: UIView {
 
     private func setupView() {
         addSubview(mainStackView)
-        
+
         NSLayoutConstraint.activate([
             mainStackView.topAnchor.constraint(equalTo: topAnchor),
             mainStackView.leadingAnchor.constraint(equalTo: leadingAnchor),
@@ -84,13 +84,11 @@ class SellerProfileView: UIView {
     }
 }
 
-
-
 struct SellerProfileViewPreview: UIViewRepresentable {
     func makeUIView(context: Context) -> SellerProfileView {
         return SellerProfileView()
     }
-    
+
     func updateUIView(_ uiView: SellerProfileView, context: Context) {
         // Update the view if needed
     }

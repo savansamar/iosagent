@@ -1,55 +1,45 @@
 import UIKit
 
-
-import UIKit
-
 class ViewController: UIViewController {
-    
+
     private var languageDropdown = LanguageDropdownButton()
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+
         languageDropdown = LanguageDropdownButton.init(frame: CGRect(x: 0, y: 0, width: 0, height: 0))
 //        languageDropdown.setTitle("Colors", for: .normal)
-        
+
         // Set custom title
         languageDropdown.dropdownTitle = "English"
          // or
         languageDropdown.setTitle("Spanish")
-    
+
         languageDropdown.translatesAutoresizingMaskIntoConstraints = false
-        
+
         view.backgroundColor = .white
         view.addSubview(languageDropdown)
-        
-        
-        
+
         NSLayoutConstraint.activate([
             languageDropdown.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             languageDropdown.centerYAnchor.constraint(equalTo: view.centerYAnchor),
             languageDropdown.widthAnchor.constraint(equalToConstant: 150),
             languageDropdown.heightAnchor.constraint(equalToConstant: 40)
-            
+
 //            languageDropdown.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 50),
 //            languageDropdown.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
 //            languageDropdown.widthAnchor.constraint(equalToConstant: 120),
 //            languageDropdown.heightAnchor.constraint(equalToConstant: 30)
         ])
-        
+
 //        // Handle selection
 //        languageDropdown.onLanguageSelected = { language in
 //            print("🌍 Selected language: \(language.name) (\(language.code))")
 //        }
     }
-    
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-    }
 }
 
-
-//class ViewController: UIViewController {
+// class ViewController: UIViewController {
 //    
 //    //create bearImageView Closure
 //    let bearImageView : UIImageView = {
@@ -159,8 +149,8 @@ class ViewController: UIViewController {
 //        descriptionTextView.bottomAnchor.constraint(equalTo: view.bottomAnchor,constant: 0).isActive = true
 //    }
 //    
-    
-//}
+
+// }
 
 //    let titleLabel = UILabel()
 //
@@ -221,9 +211,6 @@ class ViewController: UIViewController {
 //        super.viewDidDisappear(animated)
 //        print("🔴 viewDidDisappear called")
 //    }
-
-
-
 
 extension UIColor {
     static var mainPink = UIColor(red: 232/255, green: 68/255, blue: 123/255, alpha: 1)

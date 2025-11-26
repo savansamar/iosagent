@@ -1,32 +1,31 @@
-
 import UIKit
 import SwiftUI
 
 // MARK: - ApartmentView
 
 final class ApartmentView: UIViewController {
-    
+
     // MARK: - UI Components
-    
+
     private let header = Header()
     private let scrollView = UIScrollView()
     private let detailsView = DetailView()
     private let sellerView = SellerProfileView()
     private let mapView = MapViewComponent()
-    
+
     private let apartmentHorizontalView: ApartmentHorizontalView = {
         let view = ApartmentHorizontalView()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
-    
+
     private lazy var contentStack: UIStackView = {
         let stack = UIStackView()
         stack.axis = .vertical
         stack.translatesAutoresizingMaskIntoConstraints = false
         return stack
     }()
-    
+
     private lazy var sliderVC: ImageSliderViewController = {
         let vc = ImageSliderViewController(items: items)
         vc.onSlideChanged = { [weak self] index in
@@ -35,7 +34,7 @@ final class ApartmentView: UIViewController {
         }
         return vc
     }()
-    
+
     private lazy var slideIndexLabel: UILabel = {
         let label = UILabel()
         label.text = "1/\(items.count)"
@@ -47,7 +46,7 @@ final class ApartmentView: UIViewController {
         label.clipsToBounds = true
         return label
     }()
-    
+
     private let priceLabel: UILabel = {
         let label = UILabel()
         label.text = "₹ 66,60,000"
@@ -55,24 +54,24 @@ final class ApartmentView: UIViewController {
         label.textColor = UIColor.propertyButtonBackground
         return label
     }()
-    
+
     private let titleLabel: UILabel = {
         let label = UILabel()
         let text = "3 BHK LUXURIOUS LIVING"
-        
+
         let attributedString = NSMutableAttributedString(string: text)
         attributedString.addAttribute(
             .kern,
             value: 1,
             range: NSRange(location: 0, length: text.count)
         )
-        
+
         label.attributedText = attributedString
         label.font = UIFont(name: "Poppins-Medium", size: 16)
         label.textColor = UIColor.propertyButtonBackground
         return label
     }()
-    
+
     private let locationIcon: UIImageView = {
         let imageView = UIImageView(image: UIImage(systemName: "mappin.and.ellipse"))
         imageView.tintColor = UIColor.propertyButtonBackground
@@ -82,7 +81,7 @@ final class ApartmentView: UIViewController {
         imageView.heightAnchor.constraint(equalToConstant: 16).isActive = true
         return imageView
     }()
-    
+
     private let locationLabel: UILabel = {
         let label = UILabel()
         label.text = "Palanpur, Surat"
@@ -90,7 +89,7 @@ final class ApartmentView: UIViewController {
         label.textColor = .propertyButtonBackground
         return label
     }()
-    
+
     private let dateLabel: UILabel = {
         let label = UILabel()
         label.text = "23 March"
@@ -98,7 +97,7 @@ final class ApartmentView: UIViewController {
         label.textColor = .propertyButtonBackground
         return label
     }()
-    
+
     private let bottomStack: UIStackView = {
         let stack = UIStackView()
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -111,7 +110,7 @@ final class ApartmentView: UIViewController {
         stack.layoutMargins = UIEdgeInsets(top: 0, left: 2, bottom: 0, right: 2)
         return stack
     }()
-    
+
     private lazy var chatButton: UIButton = {
         makeActionButton(
             title: "Chat",
@@ -120,7 +119,7 @@ final class ApartmentView: UIViewController {
             backgroundColor: .propertyButtonBackground
         )
     }()
-    
+
     private lazy var offerButton: UIButton = {
         makeActionButton(
             title: "Make Offer",
@@ -129,46 +128,46 @@ final class ApartmentView: UIViewController {
             backgroundColor: .propertyButtonBackground
         )
     }()
-    
+
     // MARK: - Properties
-    
+
     private let items = [
         ImageItem(name: "land-one"),
         ImageItem(name: "land-two"),
         ImageItem(name: "land-three")
     ]
-    
+
     // MARK: - Lifecycle
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
         setupConstraints()
         configureHeader()
     }
-    
+
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         bottomStack.addBorder(sides: [.top], color: .gray, borderWidth: 0.5)
     }
-    
+
     // MARK: - Setup
-    
+
     private func setupView() {
         view.backgroundColor = .white
         chatButton.addTarget(self, action: #selector(onTapChat), for: .touchUpInside)
         offerButton.addTarget(self, action: #selector(onTapOffer), for: .touchUpInside)
-        
+
         // Configure details view
         detailsView.items = DetailItem.detailsData
-        
+
         // Configure apartment horizontal view
         apartmentHorizontalView.apartments = [
             ApartmentModel(name: "LUXURIOUS 3 BHK F..", price: "₹ 46,66,100", imageName: "land-one"),
             ApartmentModel(name: "Modern 2 BHK Apartment", price: "₹ 35,50,000", imageName: "land-one"),
             ApartmentModel(name: "Spacious 4 BHK Villa", price: "₹ 75,00,000", imageName: "land-one")
         ]
-        
+
         // Configure translatesAutoresizingMaskIntoConstraints
         header.translatesAutoresizingMaskIntoConstraints = false
         scrollView.translatesAutoresizingMaskIntoConstraints = false
@@ -176,38 +175,38 @@ final class ApartmentView: UIViewController {
         slideIndexLabel.translatesAutoresizingMaskIntoConstraints = false
         mapView.translatesAutoresizingMaskIntoConstraints = false
         apartmentHorizontalView.heightAnchor.constraint(equalToConstant: 280).isActive = true
-        
+
         // Add subviews
         view.addSubview(header)
         view.addSubview(scrollView)
         view.addSubview(bottomStack)
-        
+
         scrollView.addSubview(sliderVC.view)
         scrollView.addSubview(slideIndexLabel)
         scrollView.addSubview(contentStack)
-        
+
         // Setup content stack
         setupContentStack()
-        
+
         // Setup bottom stack
         bottomStack.addArrangedSubview(chatButton)
         bottomStack.addArrangedSubview(offerButton)
-        
+
         // Add child view controller
         addChild(sliderVC)
         sliderVC.didMove(toParent: self)
     }
-    
+
     private func setupContentStack() {
         // Create location row
         let locationStack = UIStackView(arrangedSubviews: [locationIcon, locationLabel])
         locationStack.axis = .horizontal
         locationStack.spacing = 4
-        
+
         let bottomRow = UIStackView(arrangedSubviews: [locationStack, dateLabel])
         bottomRow.axis = .horizontal
         bottomRow.distribution = .equalSpacing
-        
+
         // Create section labels
         let detailsLabel = makeSectionLabel(text: "Details")
         let descriptionLabel = makeSectionLabel(text: "Description")
@@ -215,50 +214,50 @@ final class ApartmentView: UIViewController {
         sellerProfileLabel.font = UIFont(name: "Poppins-SemiBold", size: 18)
         let adLabel = makeSectionLabel(text: "Ad posted at")
         let relatedAdsLabel = makeSectionLabel(text: "Related Ads")
-        
+
         // Create description value
         let descriptionValue = makeSectionLabel(text: """
-        Come and live your dream 
+        Come and live your dream
         Welcome to a home which offers comfort,
         convenience and modern life style.
         """)
         descriptionValue.numberOfLines = 0
         descriptionValue.font = UIFont(name: "Poppins-Regular", size: 16)
         descriptionValue.textColor = .black
-        
+
         // Add arranged subviews with custom spacing
         contentStack.addArrangedSubview(priceLabel)
         contentStack.setCustomSpacing(2, after: priceLabel)
-        
+
         contentStack.addArrangedSubview(titleLabel)
         contentStack.setCustomSpacing(20, after: titleLabel)
-        
+
         contentStack.addArrangedSubview(bottomRow)
         contentStack.setCustomSpacing(30, after: bottomRow)
-        
+
         contentStack.addArrangedSubview(detailsLabel)
         contentStack.addArrangedSubview(detailsView)
         contentStack.setCustomSpacing(30, after: detailsView)
-        
+
         contentStack.addArrangedSubview(descriptionLabel)
         contentStack.setCustomSpacing(8, after: descriptionLabel)
         contentStack.addArrangedSubview(descriptionValue)
         contentStack.setCustomSpacing(30, after: descriptionValue)
-        
+
         contentStack.addArrangedSubview(sellerProfileLabel)
         contentStack.setCustomSpacing(8, after: sellerProfileLabel)
         contentStack.addArrangedSubview(sellerView)
         contentStack.setCustomSpacing(16, after: sellerView)
-        
+
         contentStack.addArrangedSubview(adLabel)
         contentStack.setCustomSpacing(16, after: adLabel)
         contentStack.addArrangedSubview(mapView)
         contentStack.setCustomSpacing(16, after: mapView)
-        
+
         contentStack.addArrangedSubview(relatedAdsLabel)
         contentStack.addArrangedSubview(apartmentHorizontalView)
     }
-    
+
     private func setupConstraints() {
         NSLayoutConstraint.activate([
             // Header
@@ -266,53 +265,53 @@ final class ApartmentView: UIViewController {
             header.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             header.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             header.heightAnchor.constraint(equalToConstant: 48),
-            
+
             // Scroll view
             scrollView.topAnchor.constraint(equalTo: header.bottomAnchor, constant: 10),
             scrollView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             scrollView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
             scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            
+
             // Slider
             sliderVC.view.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 16),
             sliderVC.view.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor),
             sliderVC.view.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor),
             sliderVC.view.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor),
             sliderVC.view.heightAnchor.constraint(equalToConstant: 250),
-            
+
             // Slide index label
             slideIndexLabel.topAnchor.constraint(equalTo: sliderVC.view.bottomAnchor, constant: 8),
             slideIndexLabel.trailingAnchor.constraint(equalTo: sliderVC.view.trailingAnchor, constant: -16),
             slideIndexLabel.heightAnchor.constraint(equalToConstant: 24),
             slideIndexLabel.widthAnchor.constraint(greaterThanOrEqualToConstant: 50),
-            
+
             // Content stack
             contentStack.topAnchor.constraint(equalTo: slideIndexLabel.bottomAnchor, constant: 20),
             contentStack.leadingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.leadingAnchor, constant: 16),
             contentStack.trailingAnchor.constraint(equalTo: scrollView.contentLayoutGuide.trailingAnchor, constant: -16),
             contentStack.widthAnchor.constraint(equalTo: scrollView.frameLayoutGuide.widthAnchor, constant: -32),
             contentStack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -160),
-            
+
             // Bottom stack
             bottomStack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
             bottomStack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
             bottomStack.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             bottomStack.heightAnchor.constraint(equalToConstant: 100),
-            
+
             // Buttons
             chatButton.heightAnchor.constraint(equalToConstant: 50),
             offerButton.heightAnchor.constraint(equalToConstant: 50)
         ])
     }
-    
+
     private func configureHeader() {
         header.onBackTap = { [weak self] in
             self?.navigationController?.popViewController(animated: true)
         }
     }
-    
+
     // MARK: - Factory Methods
-    
+
     private func makeSectionLabel(text: String) -> UILabel {
         let label = UILabel()
         label.text = text
@@ -320,7 +319,7 @@ final class ApartmentView: UIViewController {
         label.textColor = UIColor.propertyButtonBackground
         return label
     }
-    
+
     private func makeActionButton(
         title: String,
         iconName: String? = nil,
@@ -376,10 +375,9 @@ final class ApartmentView: UIViewController {
     }
 }
 
-
-//MARK: Methods
+// MARK: Methods
 extension ApartmentView {
-    
+
     func showDeleteAlert() {
             let alert = UIAlertController(
                 title: "Delete File?",
@@ -395,7 +393,7 @@ extension ApartmentView {
 
             present(alert, animated: true)
         }
-    
+
     @objc private func onTapChat(_ sender: UIButton) {
         sender.animatePress { [weak self] in
             guard let self = self else { return }
@@ -410,8 +408,6 @@ extension ApartmentView {
     }
 }
 
-
-
 // MARK: - SwiftUI Preview
 
 struct ApartmentView_Preview: PreviewProvider {
@@ -425,8 +421,6 @@ struct ApartmentViewRepresentable: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> ApartmentView {
         ApartmentView()
     }
-    
+
     func updateUIViewController(_ uiViewController: ApartmentView, context: Context) { }
 }
-
-

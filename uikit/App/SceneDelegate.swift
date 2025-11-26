@@ -31,29 +31,27 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 //        window.makeKeyAndVisible()
 //    }
 //    
-    
-    
 
     func scene(_ scene: UIScene,
                willConnectTo session: UISceneSession,
                options connectionOptions: UIScene.ConnectionOptions) {
-        
+
         guard let windowScene = scene as? UIWindowScene else { return }
-        
+
         let window = UIWindow(windowScene: windowScene)
-        
+
         // Create your landing controller
         let layout = UICollectionViewFlowLayout()
         layout.scrollDirection = .horizontal
         let swipingController = SwipingController(collectionViewLayout: layout)
-        
+
         // ⭐ Wrap inside UINavigationController
         let navController = UINavigationController(rootViewController: swipingController)
         navController.navigationBar.isHidden = true  // Hide nav bar for full-screen onboarding
-        
+
         // Set navigation controller as root
         window.rootViewController = navController
-        
+
         self.window = window
         window.makeKeyAndVisible()
     }
@@ -86,6 +84,4 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // to restore the scene back to its current state.
     }
 
-
 }
-

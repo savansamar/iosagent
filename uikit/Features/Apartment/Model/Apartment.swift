@@ -12,7 +12,7 @@ struct ApartmentModel {
     let price: String?
     let imageName: String?
     let imageHeight: CGFloat?
-    
+
     init(name: String, price: String? = nil, imageName: String? = nil, imageHeight: CGFloat? = nil) {
         self.name = name
         self.price = price

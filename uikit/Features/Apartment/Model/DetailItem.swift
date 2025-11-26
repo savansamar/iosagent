@@ -9,7 +9,7 @@ import Foundation
 
 struct DetailItem {
     static let rowHeight: CGFloat = 50
-    
+
     let title: String
     let value: String
 

@@ -95,7 +95,7 @@ class InputField: UIView {
         // Dynamically set trailing based on button visibility
         let trailingAnchor = rightButton.isHidden ? wrapperView.trailingAnchor : rightButton.leadingAnchor
         let trailingConstant: CGFloat = rightButton.isHidden ? -12 : -8
-        
+
         textTrailingConstraint = textField.trailingAnchor.constraint(equalTo: trailingAnchor, constant: trailingConstant)
 
         NSLayoutConstraint.activate([
@@ -107,13 +107,13 @@ class InputField: UIView {
 
         textField.addTarget(self, action: #selector(textDidChange(_:)), for: .editingChanged)
     }
- 
+
     @objc private func textDidChange(_ sender: UITextField) {
         onTextChange?(sender.text ?? "")
     }
 
     @objc private func rightButtonTapped() {
-        
+
         UIView.animate(withDuration: 0.1, animations: {
             self.rightButton.transform = CGAffineTransform(scaleX: 0.8, y: 0.8)
         }) { _ in
@@ -121,7 +121,7 @@ class InputField: UIView {
                 self.rightButton.transform = CGAffineTransform.identity
             }
         }
-        
+
         if isSecureField {
             // Toggle secure entry for password fields
             textField.isSecureTextEntry.toggle()
@@ -133,4 +133,3 @@ class InputField: UIView {
         }
     }
 }
-

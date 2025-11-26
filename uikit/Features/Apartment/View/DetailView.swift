@@ -9,17 +9,15 @@ import UIKit
 import Foundation
 import SwiftUI
 
-
 class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
-    
-    
+
     var items: [DetailItem] = [] {
         didSet {
             collectionView.reloadData()
             DispatchQueue.main.async { self.updateHeight() }
         }
     }
-    
+
     private var heightConstraint: NSLayoutConstraint?
 
     private lazy var collectionView: UICollectionView = {
@@ -48,20 +46,20 @@ class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFl
     }
 
     private func setupUI() {
-        
+
         heightConstraint = heightAnchor.constraint(equalToConstant: 0)
         heightConstraint?.isActive = true
-        
+
         addSubview(collectionView)
 
         NSLayoutConstraint.activate([
             collectionView.topAnchor.constraint(equalTo: topAnchor),
             collectionView.leadingAnchor.constraint(equalTo: leadingAnchor),
             collectionView.trailingAnchor.constraint(equalTo: trailingAnchor),
-            collectionView.bottomAnchor.constraint(equalTo: bottomAnchor),
+            collectionView.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
-    
+
     private func updateHeight() {
         collectionView.layoutIfNeeded()
         collectionView.collectionViewLayout.invalidateLayout()
@@ -80,17 +78,17 @@ class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFl
         cell.rightLabel.text = item.value
         return cell
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        
+
         return CGSize(
                width: collectionView.bounds.width,
                height: DetailItem.rowHeight
            )
     }
-    
+
     override func layoutSubviews() {
-        //call before the rotation finishes
+        // call before the rotation finishes
         super.layoutSubviews()
 
         // now call after auto layout finsihes
@@ -100,7 +98,6 @@ class DetailView: UIView, UICollectionViewDataSource, UICollectionViewDelegateFl
         }
     }
 }
-
 
 // MARK: - SwiftUI Preview
 struct DetailView_Preview: UIViewRepresentable {

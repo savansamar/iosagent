@@ -44,7 +44,7 @@ final class ImageSliderViewController: UIViewController {
             collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
-    
+
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
         super.viewWillTransition(to: size, with: coordinator)
         coordinator.animate(alongsideTransition: { _ in
@@ -54,13 +54,11 @@ final class ImageSliderViewController: UIViewController {
 
 }
 
-
 extension ImageSliderViewController: UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
-    
+
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         items.count
     }
-
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: ImageSliderCell.reuseId, for: indexPath) as! ImageSliderCell
@@ -68,43 +66,37 @@ extension ImageSliderViewController: UICollectionViewDataSource, UICollectionVie
         return cell
     }
 
-
     func collectionView(_ collectionView: UICollectionView,
                         layout collectionViewLayout: UICollectionViewLayout,
                         sizeForItemAt indexPath: IndexPath) -> CGSize {
         return CGSize(width: collectionView.frame.width, height: collectionView.frame.height)
     }
 
-    
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
             // Calculate the current page
             let pageWidth = scrollView.frame.width
             let currentIndex = Int(scrollView.contentOffset.x / pageWidth)
             print("Current Active Index: \(currentIndex)")
-            
+
             // Call a callback if needed
             onSlideChanged?(currentIndex)
     }
 }
 
-
-
 struct ImageSliderPreview: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        
+
         let items = [
             ImageItem(name: "land-one"),
             ImageItem(name: "land-two"),
             ImageItem(name: "land-three")
         ]
-        
+
         return ImageSliderViewController(items: items)
     }
 
-
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
 }
-
 
 struct ImageSliderPreview_Previews: PreviewProvider {
     static var previews: some View {

@@ -9,7 +9,7 @@ extension UIImageView {
             self.image = cached
             return
         }
-        
+
         // Download image asynchronously
         DispatchQueue.global(qos: .userInitiated).async {
             guard let data = try? Data(contentsOf: url),

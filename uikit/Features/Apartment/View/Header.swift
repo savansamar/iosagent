@@ -8,8 +8,6 @@
 import Foundation
 import UIKit
 
-
-
 class Header: UIView {
 
     // CALLBACK to Parent VC
@@ -20,9 +18,9 @@ class Header: UIView {
     private var backIcon: UIImageView!
     private var shareIcon: UIImageView!
     private var favIcon: UIImageView!
-   
+
     // MARK: Helper function to create icons
-    private func makeIcon(name: String , size: CGFloat = 24) -> UIImageView {
+    private func makeIcon(name: String, size: CGFloat = 24) -> UIImageView {
         let iv = UIImageView()
         iv.image = UIImage(systemName: name)
         iv.tintColor = .black
@@ -47,14 +45,14 @@ class Header: UIView {
         setConstraints()
         setupBackTap()
     }
-    
+
     override func layoutSubviews() {
            super.layoutSubviews()
         addBorder(sides: [.bottom], color: .gray, borderWidth: 0.2)
     }
 
     // MARK: Setup UI
-    private func setUp(){
+    private func setUp() {
         stack.axis = .horizontal
         stack.distribution = .equalSpacing
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -79,12 +77,12 @@ class Header: UIView {
         addSubview(stack)
     }
 
-    private func setConstraints(){
+    private func setConstraints() {
         NSLayoutConstraint.activate([
             stack.topAnchor.constraint(equalTo: topAnchor),
             stack.leadingAnchor.constraint(equalTo: leadingAnchor),
             stack.trailingAnchor.constraint(equalTo: trailingAnchor),
-            stack.bottomAnchor.constraint(equalTo: bottomAnchor),
+            stack.bottomAnchor.constraint(equalTo: bottomAnchor)
         ])
     }
 
@@ -105,4 +103,3 @@ class Header: UIView {
         onBackTap?()
     }
 }
-

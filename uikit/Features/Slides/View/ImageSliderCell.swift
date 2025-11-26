@@ -44,8 +44,6 @@ final class ImageSliderCell: UICollectionViewCell {
     }
 }
 
-
-
 struct ImageSliderCellPreview: PreviewProvider {
     static var previews: some View {
         ImageSliderCellWrapper()

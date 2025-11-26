@@ -35,20 +35,17 @@ class DetailCell: UICollectionViewCell {
     }
 
     required init?(coder: NSCoder) { fatalError() }
-    
+
     override func layoutSubviews() {
         super.layoutSubviews()
         contentView.addBorder(sides: [.bottom], color: .lightGray, borderWidth: 0.5)
     }
 }
 
-
-
-
 struct DetailCellPreview: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UIView {
-        let cell = DetailCell(frame: CGRect(x: 0, y: 0,width: 300,height: 44))
+        let cell = DetailCell(frame: CGRect(x: 0, y: 0, width: 300, height: 44))
 
         // Provide sample text for preview
         cell.leftLabel.text = "Bedrooms"

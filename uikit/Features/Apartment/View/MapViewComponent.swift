@@ -18,7 +18,7 @@ class MapViewComponent: UIView {
         stack.translatesAutoresizingMaskIntoConstraints = false
         return stack
     }()
-    
+
     func makeLabel(text: String) -> UILabel {
         let label = UILabel()
         label.text = text
@@ -26,7 +26,7 @@ class MapViewComponent: UIView {
         label.textColor = UIColor.propertyButtonBackground
         return label
     }
-    
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupMap()
@@ -36,16 +36,16 @@ class MapViewComponent: UIView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
+
     override func layoutSubviews() {
-        addBorder(sides: [.bottom],color: .lightGray,borderWidth: 0.5)
+        addBorder(sides: [.bottom], color: .lightGray, borderWidth: 0.5)
     }
 
     private func setupMap() {
-        
+
         let leftLabel = makeLabel(text: "AD ID: 123566")
         let reportLable = makeLabel(text: "Report this AD")
-        
+
         reportLable.font = UIFont(name: "Poppins-Bold", size: 18)
         let attributedText = NSAttributedString(
             string: "Report this AD",
@@ -56,14 +56,14 @@ class MapViewComponent: UIView {
             ]
         )
         reportLable.attributedText = attributedText
-        
+
         stack.addArrangedSubview(leftLabel)
         stack.addArrangedSubview(reportLable)
-        
+
         addSubview(mapView)
         addSubview(stack)
     }
-    
+
     private func setConstraints() {
 
         NSLayoutConstraint.activate([
